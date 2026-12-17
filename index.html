@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Adivina el color</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <main id="scene" class="scene" aria-label="Escena navideña interactiva">
+    <!-- Imagen de fondo navideña -->
+    <div class="scene-backdrop" aria-hidden="true">
+      <img
+        id="bg-image"
+        class="scene-bg-image"
+        src="./assets/background.jpg"
+        alt=""
+        decoding="async"
+      />
+      <div class="scene-vignette"></div>
+      <div class="scene-warm-wash"></div>
+    </div>
+
+    <!-- Luces naturales encendidas y nieve suave -->
+    <canvas id="ambient-canvas" class="ambient-canvas" aria-hidden="true"></canvas>
+
+    <!-- Escenario central: caja de regalo + único campo de texto -->
+    <section class="center-stage">
+      <div id="gift-stage" class="gift-stage" aria-hidden="true">
+        <div class="gift-ambient-aura"></div>
+        <div class="gift-shadow"></div>
+
+        <div id="gift-box" class="gift-box">
+          <!-- Resplandor interior color ámbar al abrirse -->
+          <div class="gift-inner-light"></div>
+          <div class="gift-light-rays"></div>
+
+          <!-- Interior oscuro de la caja -->
+          <div class="gift-cavity"></div>
+
+          <!-- Base aterciopelada roja de la caja -->
+          <div class="gift-base">
+            <div class="gift-velvet-texture"></div>
+            <div class="gift-ribbon-vertical"></div>
+            <div class="gift-base-shade"></div>
+          </div>
+
+          <!-- Tapa y moño navideño animado -->
+          <div class="gift-lid-wrap">
+            <div class="gift-lid">
+              <div class="gift-velvet-texture"></div>
+              <div class="gift-lid-ribbon"></div>
+              <div class="gift-lid-highlight"></div>
+            </div>
+
+            <!-- Moño navideño multicapa estilo rojo, dorado y verde -->
+            <div class="gift-bow">
+              <svg
+                class="bow-svg"
+                viewBox="0 0 320 210"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+              >
+                <defs>
+                  <!-- Gradientes principales del moño (rojo festivo, verde bosque y filo dorado) -->
+                  <linearGradient id="ribbonRed" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#e33a3a" />
+                    <stop offset="45%" stop-color="#a8131d" />
+                    <stop offset="100%" stop-color="#5d070e" />
+                  </linearGradient>
+                  <linearGradient id="ribbonRedBright" x1="10%" y1="0%" x2="90%" y2="100%">
+                    <stop offset="0%" stop-color="#ff6b57" />
+                    <stop offset="35%" stop-color="#c91c26" />
+                    <stop offset="100%" stop-color="#690810" />
+                  </linearGradient>
+                  <linearGradient id="ribbonGreen" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#2e7a48" />
+                    <stop offset="50%" stop-color="#174a2b" />
+                    <stop offset="100%" stop-color="#0b2817" />
+                  </linearGradient>
+                  <linearGradient id="ribbonInner" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#4e161d" />
+                    <stop offset="55%" stop-color="#2b090d" />
+                    <stop offset="100%" stop-color="#180406" />
+                  </linearGradient>
+                  <linearGradient id="goldTrim" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#fff0b3" />
+                    <stop offset="40%" stop-color="#e4b24e" />
+                    <stop offset="75%" stop-color="#9e6c1e" />
+                    <stop offset="100%" stop-color="#fae191" />
+                  </linearGradient>
+                  <radialGradient id="knotGlow" cx="40%" cy="30%" r="70%">
+                    <stop offset="0%" stop-color="#ff7c61" />
+                    <stop offset="50%" stop-color="#b61520" />
+                    <stop offset="100%" stop-color="#52050b" />
+                  </radialGradient>
+                  <filter id="bowShadow" x="-15%" y="-15%" width="130%" height="140%">
+                    <feDropShadow dx="0" dy="8" stdDeviation="6" flood-color="#1a0305" flood-opacity="0.55" />
+                  </filter>
+                </defs>
+
+                <g filter="url(#bowShadow)">
+                  <!-- Lazos traseros profundos -->
+                  <path
+                    d="M158 118 C118 42, 66 22, 46 58 C30 88, 72 132, 150 132 Z"
+                    fill="url(#ribbonInner)"
+                    stroke="url(#goldTrim)"
+                    stroke-width="2.4"
+                  />
+                  <path
+                    d="M162 118 C202 42, 254 22, 274 58 C290 88, 248 132, 170 132 Z"
+                    fill="url(#ribbonInner)"
+                    stroke="url(#goldTrim)"
+                    stroke-width="2.4"
+                  />
+
+                  <!-- Lazos superiores inclinados con toque verde navideño -->
+                  <path
+                    d="M156 116 C125 30, 82 14, 74 48 C66 78, 108 114, 154 126 Z"
+                    fill="url(#ribbonGreen)"
+                    stroke="url(#goldTrim)"
+                    stroke-width="2.6"
+                  />
+                  <path
+                    d="M164 116 C195 30, 238 14, 246 48 C254 78, 212 114, 166 126 Z"
+                    fill="url(#ribbonRed)"
+                    stroke="url(#goldTrim)"
+                    stroke-width="2.6"
+                  />
+                  <!-- Vetas doradas decorativas -->
+                  <path
+                    d="M90 42 C104 54, 122 78, 146 112"
+                    stroke="url(#goldTrim)"
+                    stroke-width="1.4"
+                    stroke-opacity="0.7"
+                    stroke-linecap="round"
+                  />
+                  <path
+                    d="M230 42 C216 54, 198 78, 174 112"
+                    stroke="url(#goldTrim)"
+                    stroke-width="1.4"
+                    stroke-opacity="0.7"
+                    stroke-linecap="round"
+                  />
+
+                  <!-- Lazos laterales anchos principales -->
+                  <path
+                    d="M156 126 C92 78, 22 86, 20 128 C18 164, 88 176, 152 142 Z"
+                    fill="url(#ribbonRedBright)"
+                    stroke="url(#goldTrim)"
+                    stroke-width="2.8"
+                  />
+                  <path
+                    d="M164 126 C228 78, 298 86, 300 128 C302 164, 232 176, 168 142 Z"
+                    fill="url(#ribbonRedBright)"
+                    stroke="url(#goldTrim)"
+                    stroke-width="2.8"
+                  />
+
+                  <!-- Hueco sombreado interior de los lazos laterales -->
+                  <path
+                    d="M140 132 C98 106, 52 108, 46 128 C42 144, 84 152, 138 138 Z"
+                    fill="url(#ribbonInner)"
+                    fill-opacity="0.72"
+                  />
+                  <path
+                    d="M180 132 C222 106, 268 108, 274 128 C278 144, 236 152, 182 138 Z"
+                    fill="url(#ribbonInner)"
+                    fill-opacity="0.72"
+                  />
+
+                  <!-- Lazos frontales inferiores (rojo + verde festivo) -->
+                  <path
+                    d="M154 134 C104 126, 48 152, 58 184 C68 210, 128 190, 156 150 Z"
+                    fill="url(#ribbonRed)"
+                    stroke="url(#goldTrim)"
+                    stroke-width="2.6"
+                  />
+                  <path
+                    d="M166 134 C216 126, 272 152, 262 184 C252 210, 192 190, 164 150 Z"
+                    fill="url(#ribbonGreen)"
+                    stroke="url(#goldTrim)"
+                    stroke-width="2.6"
+                  />
+
+                  <!-- Rizo superior central luminoso -->
+                  <path
+                    d="M158 118 C134 54, 152 26, 174 36 C198 46, 190 92, 164 122 Z"
+                    fill="url(#ribbonRedBright)"
+                    stroke="url(#goldTrim)"
+                    stroke-width="2.6"
+                  />
+
+                  <!-- Detalles dorados tipo hoja navideña en los lazos -->
+                  <path
+                    d="M72 124 Q94 114 116 128 M248 124 Q226 114 204 128"
+                    stroke="url(#goldTrim)"
+                    stroke-width="1.6"
+                    stroke-opacity="0.75"
+                    stroke-linecap="round"
+                  />
+                  <circle cx="96" cy="170" r="3" fill="#ffd98a" fill-opacity="0.85" />
+                  <circle cx="224" cy="170" r="3" fill="#ffd98a" fill-opacity="0.85" />
+                  <circle cx="106" cy="64" r="2.6" fill="#ffd98a" fill-opacity="0.8" />
+                  <circle cx="214" cy="64" r="2.6" fill="#ffd98a" fill-opacity="0.8" />
+
+                  <!-- Nudo central voluptuoso -->
+                  <ellipse
+                    cx="160"
+                    cy="132"
+                    rx="24"
+                    ry="19"
+                    fill="url(#knotGlow)"
+                    stroke="url(#goldTrim)"
+                    stroke-width="2.8"
+                  />
+                  <ellipse
+                    cx="155"
+                    cy="127"
+                    rx="9"
+                    ry="5"
+                    fill="#fff3cf"
+                    fill-opacity="0.28"
+                  />
+                </g>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Única función interactiva: campo de texto "Adivina el color" -->
+      <form id="guess-form" class="guess-form" autocomplete="off" novalidate>
+        <label for="color-input" class="guess-label">Adivina el color</label>
+        <div class="guess-input-shell">
+          <input
+            id="color-input"
+            class="guess-input"
+            type="text"
+            inputmode="text"
+            autocomplete="off"
+            autocorrect="off"
+            autocapitalize="off"
+            spellcheck="false"
+            placeholder="Escribe aquí..."
+            aria-label="Adivina el color"
+          />
+        </div>
+      </form>
+    </section>
+
+    <!-- Partículas cálidas doradas/ámbar al abrir la caja -->
+    <canvas id="sparkle-canvas" class="sparkle-canvas" aria-hidden="true"></canvas>
+
+    <!-- Reproductor de video al desbloquear la caja -->
+    <div id="video-overlay" class="video-overlay" aria-hidden="true">
+      <div class="video-frame">
+        <video
+          id="gift-video"
+          class="gift-video"
+          playsinline
+          controls
+          preload="auto"
+        >
+          <source src="./202612161333%20(2).mp4" type="video/mp4" />
+          Tu navegador no soporta la reproducción de video.
+        </video>
+
+        <button
+          id="play-fallback-btn"
+          class="play-fallback-btn"
+          type="button"
+          hidden
+        >
+          ▶ Reproducir regalo con sonido
+        </button>
+      </div>
+
+      <button
+        id="close-video-btn"
+        class="close-video-btn"
+        type="button"
+        aria-label="Volver a la caja"
+      >
+        Volver
+      </button>
+    </div>
+  </main>
+
+  <script src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,748 @@
+:root {
+  --bg-deep: #0b0604;
+  --velvet-bright: #e02028;
+  --velvet-mid: #b3121b;
+  --velvet-dark: #6c070e;
+  --velvet-shadow: #380306;
+  --gold-light: #fff0be;
+  --gold-mid: #e6b355;
+  --gold-deep: #8c5c17;
+  --amber-glow: #ffae34;
+  --amber-hot: #ffe299;
+  --text-warm: #fff6e6;
+  --text-muted: rgba(255, 240, 214, 0.72);
+  --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-ui: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--bg-deep);
+  color: var(--text-warm);
+  font-family: var(--font-ui);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* =========================================================
+   ESCENA PRINCIPAL (UNA SOLA IMAGEN ANIMADA)
+   ========================================================= */
+.scene {
+  position: relative;
+  width: 100vw;
+  height: 100dvh;
+  min-height: 100vh;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.scene-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.scene-bg-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 55%;
+  display: block;
+  user-select: none;
+  pointer-events: none;
+  filter: contrast(1.03) saturate(1.06);
+  transform: scale(1.015);
+  transition: filter 1.2s ease, transform 1.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.scene.is-opening .scene-bg-image {
+  transform: scale(1.045);
+  filter: contrast(1.06) saturate(1.12) brightness(1.05);
+}
+
+.scene.is-video-active .scene-bg-image {
+  filter: blur(8px) brightness(0.45) saturate(1.05);
+  transform: scale(1.07);
+}
+
+/* Viñeta cinematográfica cálida */
+.scene-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 50% 48%, rgba(255, 194, 102, 0.04) 0%, rgba(16, 7, 3, 0.25) 62%, rgba(9, 4, 2, 0.72) 100%),
+    linear-gradient(to top, rgba(8, 3, 2, 0.62) 0%, rgba(8, 3, 2, 0.14) 26%, transparent 52%);
+}
+
+/* Baño ambiental cálido que pulsa suavemente con las luces */
+.scene-warm-wash {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  background:
+    radial-gradient(circle at 36% 32%, rgba(255, 185, 78, 0.18), transparent 44%),
+    radial-gradient(circle at 16% 38%, rgba(255, 200, 108, 0.12), transparent 42%),
+    radial-gradient(circle at 72% 38%, rgba(255, 198, 110, 0.11), transparent 42%);
+  animation: warmAtmosphere 6.5s ease-in-out infinite alternate;
+}
+
+@keyframes warmAtmosphere {
+  0% {
+    opacity: 0.72;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.8;
+  }
+}
+
+/* Canvas de luces encendidas naturales y nieve */
+.ambient-canvas,
+.sparkle-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.ambient-canvas {
+  z-index: 2;
+}
+
+.sparkle-canvas {
+  z-index: 6;
+}
+
+/* =========================================================
+   ESCENARIO CENTRAL: CAJA DE REGALO + CAMPO ÚNICO
+   ========================================================= */
+.center-stage {
+  position: relative;
+  z-index: 4;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 20px 16px clamp(26px, 6.5vh, 64px);
+  gap: clamp(18px, 3.2vh, 30px);
+}
+
+.gift-stage {
+  position: relative;
+  width: clamp(210px, 52vw, 315px);
+  height: clamp(195px, 44vw, 275px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  perspective: 1100px;
+  transform: translateY(clamp(2px, 1vh, 10px));
+  transition: opacity 0.8s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.scene.is-video-active .gift-stage {
+  opacity: 0;
+  transform: translateY(-10px) scale(0.96);
+  pointer-events: none;
+}
+
+/* Aura cálida sutil detrás de la caja */
+.gift-ambient-aura {
+  position: absolute;
+  bottom: 18%;
+  width: 135%;
+  height: 95%;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 186, 76, 0.24) 0%,
+    rgba(235, 118, 38, 0.08) 42%,
+    transparent 70%
+  );
+  filter: blur(18px);
+  pointer-events: none;
+  animation: auraBreath 4.8s ease-in-out infinite alternate;
+  transition: transform 1.1s ease, opacity 1.1s ease;
+}
+
+.scene.is-opening .gift-ambient-aura {
+  opacity: 1;
+  transform: scale(1.45);
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 212, 118, 0.65) 0%,
+    rgba(255, 152, 36, 0.32) 40%,
+    transparent 72%
+  );
+}
+
+@keyframes auraBreath {
+  0% {
+    opacity: 0.65;
+    transform: scale(0.96);
+  }
+  100% {
+    opacity: 0.98;
+    transform: scale(1.04);
+  }
+}
+
+/* Sombra realista sobre la mesa de madera */
+.gift-shadow {
+  position: absolute;
+  bottom: -10px;
+  width: 96%;
+  height: 36px;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(16, 4, 2, 0.78) 0%,
+    rgba(26, 7, 3, 0.45) 52%,
+    transparent 76%
+  );
+  filter: blur(8px);
+  pointer-events: none;
+}
+
+/* =========================================================
+   CAJA DE TERCIOPELO ROJO Y TAPA 3D
+   ========================================================= */
+.gift-box {
+  position: relative;
+  width: 82%;
+  height: 60%;
+  transform-style: preserve-3d;
+  animation: gentleIdle 5.5s ease-in-out infinite;
+}
+
+@keyframes gentleIdle {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-2.5px);
+  }
+}
+
+.scene.is-opening .gift-box {
+  animation: boxAnticipation 0.34s cubic-bezier(0.36, 0.07, 0.19, 0.97) 1 forwards;
+}
+
+@keyframes boxAnticipation {
+  0% {
+    transform: translateY(0) scale(1);
+  }
+  25% {
+    transform: translateY(2px) scale(1.025, 0.96) rotate(-1.4deg);
+  }
+  55% {
+    transform: translateY(-2px) scale(0.985, 1.03) rotate(1.4deg);
+  }
+  80% {
+    transform: translateY(1px) scale(1.015, 0.985) rotate(-0.6deg);
+  }
+  100% {
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Resplandor interior ámbar al abrir */
+.gift-inner-light {
+  position: absolute;
+  left: 50%;
+  top: -12px;
+  width: 112%;
+  height: 110%;
+  transform: translateX(-50%) scale(0.45);
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 2;
+  background: radial-gradient(
+    ellipse at 50% 68%,
+    rgba(255, 248, 214, 0.98) 0%,
+    rgba(255, 200, 82, 0.88) 26%,
+    rgba(244, 134, 24, 0.48) 54%,
+    transparent 76%
+  );
+  filter: blur(12px);
+  transition: opacity 0.7s ease 0.25s, transform 1.15s cubic-bezier(0.16, 1, 0.3, 1) 0.22s;
+}
+
+.scene.is-opening .gift-inner-light {
+  opacity: 1;
+  transform: translateX(-50%) translateY(-48px) scale(1.55);
+}
+
+/* Rayos suaves color ámbar emergiendo de la caja */
+.gift-light-rays {
+  position: absolute;
+  left: 50%;
+  bottom: 62%;
+  width: 170%;
+  height: 185%;
+  transform: translateX(-50%) scaleY(0.15);
+  transform-origin: bottom center;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 1;
+  background: conic-gradient(
+    from 180deg at 50% 100%,
+    transparent 132deg,
+    rgba(255, 214, 120, 0.28) 146deg,
+    transparent 158deg,
+    rgba(255, 190, 72, 0.42) 174deg,
+    rgba(255, 245, 200, 0.52) 180deg,
+    rgba(255, 190, 72, 0.42) 186deg,
+    transparent 202deg,
+    rgba(255, 214, 120, 0.28) 214deg,
+    transparent 228deg
+  );
+  filter: blur(10px);
+  transition: opacity 0.85s ease 0.32s, transform 1.15s cubic-bezier(0.16, 1, 0.3, 1) 0.28s;
+}
+
+.scene.is-opening .gift-light-rays {
+  opacity: 0.95;
+  transform: translateX(-50%) scaleY(1.1);
+}
+
+/* Cavidad interna visible cuando se levanta la tapa */
+.gift-cavity {
+  position: absolute;
+  top: 2px;
+  left: 5%;
+  width: 90%;
+  height: 26px;
+  border-radius: 6px;
+  z-index: 1;
+  background: linear-gradient(180deg, #2a0407 0%, #5c1a08 55%, #ffbe4d 100%);
+  box-shadow: inset 0 6px 14px rgba(0, 0, 0, 0.72);
+  opacity: 0;
+  transition: opacity 0.35s ease 0.26s;
+}
+
+.scene.is-opening .gift-cavity {
+  opacity: 1;
+}
+
+/* Cuerpo base de la caja */
+.gift-base {
+  position: absolute;
+  bottom: 0;
+  left: 4%;
+  width: 92%;
+  height: 82%;
+  z-index: 3;
+  border-radius: 6px 6px 10px 10px;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 8%, rgba(255, 118, 92, 0.42), transparent 56%),
+    linear-gradient(100deg, var(--velvet-dark) 0%, var(--velvet-mid) 22%, var(--velvet-bright) 50%, var(--velvet-mid) 78%, var(--velvet-shadow) 100%);
+  box-shadow:
+    inset 0 2px 10px rgba(255, 198, 134, 0.24),
+    inset 0 -14px 24px rgba(34, 2, 5, 0.62),
+    0 14px 28px rgba(10, 2, 2, 0.56);
+}
+
+/* Textura sutil de terciopelo */
+.gift-velvet-texture {
+  position: absolute;
+  inset: 0;
+  opacity: 0.16;
+  mix-blend-mode: soft-light;
+  background-image:
+    radial-gradient(rgba(255, 238, 210, 0.65) 0.7px, transparent 0.7px),
+    radial-gradient(rgba(30, 0, 2, 0.7) 0.7px, transparent 0.7px);
+  background-size: 6px 6px;
+  background-position: 0 0, 3px 3px;
+  pointer-events: none;
+}
+
+/* Cinta vertical navideña en la base */
+.gift-ribbon-vertical {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 17%;
+  transform: translateX(-50%);
+  background: linear-gradient(
+    90deg,
+    var(--gold-deep) 0%,
+    var(--gold-light) 9%,
+    #9f121b 16%,
+    #d6252f 48%,
+    #820b14 84%,
+    var(--gold-light) 91%,
+    var(--gold-deep) 100%
+  );
+  box-shadow: 0 0 12px rgba(20, 2, 4, 0.45);
+}
+
+.gift-base-shade {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 18px;
+  background: linear-gradient(to bottom, rgba(22, 2, 4, 0.55), transparent);
+  pointer-events: none;
+  transition: opacity 0.45s ease 0.25s;
+}
+
+.scene.is-opening .gift-base-shade {
+  opacity: 0.1;
+}
+
+/* Tapa + Moño (grupo 3D que se levanta al abrirse) */
+.gift-lid-wrap {
+  position: absolute;
+  top: -8%;
+  left: 0;
+  width: 100%;
+  height: 38%;
+  z-index: 4;
+  transform-origin: 78% 85%;
+  transform: translate3d(0, 0, 0) rotateX(0deg) rotateZ(0deg);
+  transition:
+    transform 1.15s cubic-bezier(0.22, 1.05, 0.36, 1) 0.24s,
+    opacity 0.6s ease 0.95s;
+  will-change: transform, opacity;
+}
+
+.scene.is-opening .gift-lid-wrap {
+  transform: translate3d(28px, -116px, 34px) rotateX(46deg) rotateZ(20deg) scale(0.95);
+  opacity: 0.14;
+}
+
+.gift-lid {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 10px 10px 6px 6px;
+  overflow: hidden;
+  background:
+    linear-gradient(
+      to bottom,
+      rgba(255, 130, 108, 0.42) 0%,
+      rgba(224, 34, 42, 0.25) 34%,
+      rgba(120, 8, 14, 0.32) 38%,
+      rgba(0, 0, 0, 0) 56%
+    ),
+    linear-gradient(100deg, #74070e 0%, #c61922 24%, #ea2c34 50%, #bb141d 78%, #520409 100%);
+  box-shadow:
+    inset 0 2px 8px rgba(255, 224, 170, 0.4),
+    inset 0 -4px 10px rgba(34, 2, 5, 0.52),
+    0 8px 18px rgba(18, 2, 3, 0.52);
+}
+
+.gift-lid-ribbon {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 16.5%;
+  transform: translateX(-50%);
+  background: linear-gradient(
+    90deg,
+    var(--gold-deep) 0%,
+    var(--gold-light) 10%,
+    #a5131c 17%,
+    #e12a34 50%,
+    #860c14 83%,
+    var(--gold-light) 90%,
+    var(--gold-deep) 100%
+  );
+}
+
+.gift-lid-highlight {
+  position: absolute;
+  top: 34%;
+  left: 4%;
+  right: 4%;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, rgba(255, 220, 168, 0.45), transparent);
+}
+
+/* Moño navideño sobre la tapa */
+.gift-bow {
+  position: absolute;
+  left: 50%;
+  bottom: 14%;
+  width: 96%;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.bow-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 6px 10px rgba(22, 3, 4, 0.45));
+}
+
+/* =========================================================
+   CAMPO DE TEXTO ÚNICO: "ADIVINA EL COLOR"
+   ========================================================= */
+.guess-form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: min(320px, 88vw);
+  transition: opacity 0.5s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.scene.is-opening .guess-form,
+.scene.is-video-active .guess-form {
+  opacity: 0;
+  transform: translateY(16px);
+  pointer-events: none;
+}
+
+.guess-label {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 4.8vw, 2.05rem);
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: var(--text-warm);
+  text-shadow:
+    0 2px 14px rgba(0, 0, 0, 0.85),
+    0 0 24px rgba(255, 196, 98, 0.35);
+  user-select: none;
+}
+
+.guess-input-shell {
+  position: relative;
+  width: 100%;
+  border-radius: 999px;
+  padding: 1.5px;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 232, 172, 0.65),
+    rgba(235, 162, 62, 0.34),
+    rgba(255, 232, 172, 0.58)
+  );
+  box-shadow:
+    0 12px 32px rgba(0, 0, 0, 0.52),
+    0 0 24px rgba(255, 184, 72, 0.16);
+  transition: box-shadow 0.3s ease, transform 0.25s ease;
+}
+
+.guess-input-shell:focus-within {
+  box-shadow:
+    0 14px 36px rgba(0, 0, 0, 0.6),
+    0 0 32px rgba(255, 186, 68, 0.36);
+  transform: translateY(-1px);
+}
+
+.guess-input {
+  width: 100%;
+  height: 50px;
+  padding: 0 22px;
+  border: none;
+  outline: none;
+  border-radius: 999px;
+  background: rgba(20, 10, 6, 0.68);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: var(--text-warm);
+  font-family: var(--font-ui);
+  font-size: 1.04rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-align: center;
+  caret-color: var(--amber-hot);
+  transition: background-color 0.25s ease;
+}
+
+.guess-input::placeholder {
+  color: var(--text-muted);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+}
+
+.guess-input:focus {
+  background: rgba(24, 12, 7, 0.78);
+}
+
+/* Sacudida sutil si se presiona Enter con otra palabra */
+.guess-form.is-wrong .guess-input-shell {
+  animation: gentleShake 0.42s ease;
+}
+
+@keyframes gentleShake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-7px);
+  }
+  45% {
+    transform: translateX(6px);
+  }
+  70% {
+    transform: translateX(-4px);
+  }
+  88% {
+    transform: translateX(2px);
+  }
+}
+
+/* =========================================================
+   REPRODUCTOR DE VIDEO (DESBLOQUEO)
+   ========================================================= */
+.video-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  gap: 16px;
+  background: radial-gradient(
+    circle at 50% 45%,
+    rgba(42, 22, 8, 0.84) 0%,
+    rgba(10, 5, 3, 0.94) 75%
+  );
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+
+.video-overlay.is-visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.video-frame {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-width: min(94vw, 960px);
+  max-height: 82dvh;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #080403;
+  box-shadow:
+    0 0 0 1px rgba(255, 214, 134, 0.28),
+    0 26px 70px rgba(0, 0, 0, 0.78),
+    0 0 55px rgba(255, 174, 52, 0.22);
+  transform: scale(0.94) translateY(14px);
+  transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.video-overlay.is-visible .video-frame {
+  transform: scale(1) translateY(0);
+}
+
+.gift-video {
+  display: block;
+  max-width: min(94vw, 960px);
+  max-height: 82dvh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  background: #000;
+}
+
+.play-fallback-btn {
+  position: absolute;
+  inset: auto;
+  padding: 14px 24px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 226, 153, 0.65);
+  background: rgba(24, 12, 5, 0.84);
+  backdrop-filter: blur(10px);
+  color: var(--text-warm);
+  font-family: var(--font-ui);
+  font-size: 0.98rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6), 0 0 24px rgba(255, 174, 52, 0.35);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.play-fallback-btn:hover {
+  transform: scale(1.04);
+  background: rgba(48, 24, 8, 0.92);
+}
+
+.close-video-btn {
+  padding: 9px 22px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 224, 166, 0.28);
+  background: rgba(255, 244, 224, 0.08);
+  backdrop-filter: blur(8px);
+  color: rgba(255, 242, 220, 0.82);
+  font-family: var(--font-ui);
+  font-size: 0.86rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+.close-video-btn:hover {
+  background: rgba(255, 214, 134, 0.16);
+  border-color: rgba(255, 224, 166, 0.55);
+  color: var(--text-warm);
+}
+
+/* =========================================================
+   AJUSTES RESPONSIVE PARA PANTALLAS PEQUEÑAS / HORIZONTALES
+   ========================================================= */
+@media (max-height: 640px) {
+  .center-stage {
+    padding-bottom: 16px;
+    gap: 12px;
+  }
+
+  .gift-stage {
+    width: clamp(165px, 34vh, 230px);
+    height: clamp(155px, 30vh, 210px);
+  }
+
+  .guess-label {
+    font-size: 1.45rem;
+  }
+
+  .guess-input {
+    height: 44px;
+    font-size: 0.98rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene-warm-wash,
+  .gift-ambient-aura,
+  .gift-box {
+    animation: none;
+  }
+}
